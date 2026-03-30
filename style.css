@@ -1,0 +1,35 @@
+/* GENERAL STYLES */
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #fefefe; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; }
+
+/* NAVBAR */
+header { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background: #d32323; color: white; position: sticky; top: 0; }
+header nav a { color: white; margin-left: 20px; font-weight: bold; }
+
+/* HERO */
+.hero { text-align: center; padding: 80px 20px; background: linear-gradient(135deg, #f8f8f8, #ffffff); }
+.hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+.hero p { font-size: 1.2rem; margin-bottom: 20px; }
+.hero input { padding: 12px; width: 300px; border-radius: 5px; border: 1px solid #ccc; }
+.hero button { padding: 12px 20px; background: #d32323; color: white; border: none; border-radius: 5px; margin-left: 10px; font-weight: bold; }
+
+/* DEVELOPER CARDS */
+.experts { display: flex; flex-wrap: wrap; justify-content: center; padding: 40px 20px; }
+.card { border: 1px solid #ccc; border-radius: 8px; width: 250px; margin: 15px; padding: 20px; background: #fff; transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.card h3 { margin-top: 0; color: #d32323; }
+
+/* HOW IT WORKS */
+.how-it-works { background: #f1f1f1; padding: 60px 20px; text-align:center; }
+.how-it-works h2 { margin-bottom: 30px; }
+.how-it-works p { margin: 10px 0; font-size: 1.1rem; }
+
+/* FOOTER */
+footer { background: #333; color: white; text-align: center; padding: 20px; margin-top: 20px; }
+footer a { color: #fff; margin: 0 10px; font-weight: bold; }
+
+/* SEARCH PAGE SPECIFIC */
+.search-container { text-align: center; padding: 40px 20px; }
+.search-container input { padding: 12px; width: 300px; border-radius: 5px; border: 1px solid #ccc; }
+.search-container button { padding: 12px 20px; background: #d32323; color: white; border: none; border-radius: 5px; margin-left: 10px; font-weight: bold; }

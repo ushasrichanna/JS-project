@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">PHP Expert Directory</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="post-requirement.html">Post Requirement</a>
+    <a href="developers.html">Developers</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+  </nav>
+</header>
+<section style="padding:40px; max-width:400px; margin:auto;">
+  <h1>Login</h1>
+  <form id="loginForm">
+    <label>Email</label><br>
+    <input type="email" required style="width:100%; padding:10px; margin-bottom:15px;"><br>
+    <label>Password</label><br>
+    <input type="password" required style="width:100%; padding:10px; margin-bottom:15px;"><br>
+    <button type="submit" style="padding:12px 20px; background:#d32323; color:white; border:none; border-radius:5px;">Login</button>
+  </form>
+  <p style="margin-top:15px;">Don't have an account? <a href="signup.html" style="color:#d32323; font-weight:bold;">Sign Up</a></p>
+</section>
+
+
+<footer>
+  <p>&copy; 2026 PHP Expert Directory | <a href="#">About</a> | <a href="#">Contact</a> | <a href="#">Privacy Policy</a></p>
+</footer>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const email = this.querySelector('input[type="email"]').value.trim();
+  const password = this.querySelector('input[type="password"]').value;
+
+  // Get users from localStorage
+  const users = JSON.parse(localStorage.getItem('users')) || [];
+
+  // Find matching user
+  const user = users.find(u => u.email === email && u.password === password);
+
+  if(user){
+    alert('Logged in successfully! Welcome ' + user.name);
+    // Set logged in status in localStorage
+    localStorage.setItem('loggedInUser', JSON.stringify(user));
+    this.reset();
+    // Redirect to home or dashboard
+    // window.location.href = 'index.html';
+  } else {
+    alert('No account found! Please sign up first.');
+  }
+});
+</script>
+
+
+
+</body>
+</html>

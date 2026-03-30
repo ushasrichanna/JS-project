@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Sign Up</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">PHP Expert Directory</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="post-requirement.html">Post Requirement</a>
+    <a href="developers.html">Developers</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Become a PHP Developer on Our Platform</h1>
+  <p>Showcase your skills and get hired</p>
+</section>
+
+<section style="padding:40px; max-width:600px; margin:auto;">
+  <form id="developerForm">
+    <label>Name</label><br>
+    <input type="text" id="devName" required style="width:100%; padding:10px; margin-bottom:15px;"><br>
+
+    <label>Email</label><br>
+    <input type="email" id="devEmail" required style="width:100%; padding:10px; margin-bottom:15px;"><br>
+
+    <label>Skills</label><br>
+    <input type="text" id="devSkills" required style="width:100%; padding:10px; margin-bottom:15px;"><br>
+
+    <label>Experience (years)</label><br>
+    <input type="number" id="devExp" required style="width:100%; padding:10px; margin-bottom:15px;"><br>
+
+    <label>Location</label><br>
+    <input type="text" id="devLocation" required style="width:100%; padding:10px; margin-bottom:15px;"><br>
+
+    <button type="submit" style="padding:12px 20px; background:#d32323; color:white; border:none; border-radius:5px;">Create Profile</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2026 PHP Expert Directory | <a href="#">About</a> | <a href="#">Contact</a> | <a href="#">Privacy Policy</a></p>
+</footer>
+<section id="requirementsContainer"></section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const container = document.getElementById('requirementsContainer');
+  const requirements = JSON.parse(localStorage.getItem('requirements')) || [];
+
+  if(requirements.length === 0){
+    container.innerHTML = '<p>No requirements posted yet.</p>';
+    return;
+  }
+
+  requirements.forEach(req => {
+    const card = document.createElement('div');
+    card.className = 'req-card';
+    card.innerHTML = `
+      <h3>${req.title}</h3>
+      <p><strong>Description:</strong> ${req.description}</p>
+      <p><strong>Skills Required:</strong> ${req.skills}</p>
+      <p><strong>Experience Required:</strong> ${req.experience} years</p>
+    `;
+    container.appendChild(card);
+  });
+});
+</script>
+
+
+</body>
+</html>
